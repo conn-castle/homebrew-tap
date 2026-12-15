@@ -40,6 +40,24 @@ jobs:
       - run: brew test-bot --only-setup
 
       - run: brew test-bot --only-tap-syntax
+
+      - name: Verify macOS CLI identity and notarization
+        if: runner.os == 'macOS' && github.event_name == 'pull_request'
+        run: |
+          set -euo pipefail
+          tap_dir="$(brew --repository conn-castle/tap)"
+          for cli in agent-access agent-outbox; do
+            # Each CLI has no Formula until its first signed release.
+            [[ -f "$tap_dir/Formula/$cli.rb" ]] || continue
+            formula="conn-castle/tap/$cli"
+            brew fetch --formula "$formula"
+            archive="$(brew --cache --formula "$formula")"
+            tar -xOf "$archive" "$cli" > "$RUNNER_TEMP/$cli"
+            codesign --verify --strict --check-notarization \
+              -R="notarized and identifier \"$cli\" and anchor apple generic and certificate leaf[subject.OU] = DQCZX59J6D" \
+              "$RUNNER_TEMP/$cli"
+          done
+
       - name: Run formula tests with one clean retry
         if: github.event_name == 'pull_request'
         run: |
