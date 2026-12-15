@@ -34,7 +34,8 @@ jobs:
 
             const BINARY_PACKAGES = new Map([
               ["agent-layer", "Formula/agent-layer.rb"],
-              ["agent-outbox", "Casks/agent-outbox.rb"],
+              ["agent-access", "Formula/agent-access.rb"],
+              ["agent-outbox", "Formula/agent-outbox.rb"],
             ]);
 
             const prNumber = prs[0].number;
@@ -80,11 +81,20 @@ jobs:
               pull_number: prNumber,
               per_page: 100,
             });
-            const changedFiles = files.map(file => file.filename).sort();
             const expectedFile = BINARY_PACKAGES.get(packageName);
-            const unexpectedFiles = changedFiles.filter(file => file !== expectedFile);
-            if (changedFiles.length !== 1 || unexpectedFiles.length > 0) {
-              core.setFailed(`Refusing to merge PR #${prNumber}: expected only ${expectedFile}, got ${changedFiles.join(", ") || "(no files)"}.`);
+            const formula = files.find(file => file.filename === expectedFile);
+            // Agent Access and Agent Outbox each retire their own Cask in their
+            // first signed Formula release. Until then their Cask bumps still merge.
+            const oldCask = packageName === "agent-layer" ? null : `Casks/${packageName}.rb`;
+            const migration = oldCask && (
+              (files.length === 1 && formula?.status === "renamed" && formula.previous_filename === oldCask) ||
+              (files.length === 2 && formula?.status === "added" &&
+                files.some(file => file.filename === oldCask && file.status === "removed"))
+            );
+            const bump = files.length === 1 && files[0].status === "modified" &&
+              [expectedFile, oldCask].includes(files[0].filename);
+            if (!bump && !migration) {
+              core.setFailed(`Refusing to merge PR #${prNumber}: unexpected changes for ${expectedFile}.`);
               return;
             }
 
@@ -92,6 +102,7 @@ jobs:
               owner,
               repo,
               pull_number: prNumber,
+              sha: headSha,
               merge_method: "squash",
               commit_title: pr.title,
               commit_message: pr.body || "",

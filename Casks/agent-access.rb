@@ -3,9 +3,11 @@ cask "agent-access" do
   version "0.1.3"
 
   on_macos do
-    depends_on arch: :arm64
     sha256 "cf41a6d74c89c83bf7963b007ef28ab45ac9ad95944bd0cdb0a8f18b7e89e59d"
+
     url "https://github.com/conn-castle/agent-access/releases/download/v#{version}/agent-access_#{version}_darwin_arm64.tar.gz"
+
+    depends_on arch: :arm64
   end
   on_linux do
     on_arm do
@@ -20,7 +22,7 @@ cask "agent-access" do
 
   name "agent-access"
   desc "Hosted cross-device authentication relay CLI for AI agents"
-  homepage "https://agent-access.dev"
+  homepage "https://agent-access.dev/"
 
   livecheck do
     skip "Auto-generated on release."
