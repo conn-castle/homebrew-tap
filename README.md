@@ -8,6 +8,25 @@ Official Homebrew tap for [Conn Castle](https://github.com/conn-castle) projects
 |---------|-------------|
 | `agent-layer` | Unified instructions, tools, and MCP servers for AI coding agents |
 
+## Agent Access and Agent Outbox
+
+Each CLI switches from a Cask to a Formula with its first compatible signed
+release. The release PR adds the Formula and removes its Cask together.
+The Formula installs the vendor binary from a checksummed release archive.
+
+To move an existing Cask install, run:
+
+```bash
+brew update
+brew uninstall --cask agent-access
+brew install conn-castle/tap/agent-access
+```
+
+Substitute `agent-outbox` for Outbox. Omit `--zap` to retain configuration
+and credentials. `brew update` installs the Formula on its own only if you
+already trust it or the tap (`brew trust conn-castle/tap`); these commands
+work either way.
+
 ## Installation
 
 ```bash

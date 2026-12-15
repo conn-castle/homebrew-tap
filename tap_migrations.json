@@ -1,0 +1,4 @@
+{
+  "agent-access": "conn-castle/tap/agent-access",
+  "agent-outbox": "conn-castle/tap/agent-outbox"
+}
