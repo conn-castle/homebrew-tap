@@ -5,25 +5,25 @@ class AgentLayer < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/conn-castle/agent-layer/releases/download/v1.9.7/al-darwin-arm64", using: :nounzip
-      sha256 "5b03f69e0d557a1e2e309bedb264c49fc3caf78532020f45573b5f8067571694"
+      url "https://github.com/conn-castle/agent-layer/releases/download/v1.10.0/al-darwin-arm64", using: :nounzip
+      sha256 "1d7e35a160694fe4f960ff208cbed9757dcbec7c0e38186970db3a1e38a6b9a2"
     end
 
     on_intel do
-      url "https://github.com/conn-castle/agent-layer/releases/download/v1.9.7/al-darwin-amd64", using: :nounzip
-      sha256 "0789ec7f6037734c31874e2be32600876c69ab79735a324453e0f95f686542b9"
+      url "https://github.com/conn-castle/agent-layer/releases/download/v1.10.0/al-darwin-amd64", using: :nounzip
+      sha256 "a648bbd4d899ef738df2f73546ebd0c5866f4f02f08c1a0608dd42b845b5bc8a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/conn-castle/agent-layer/releases/download/v1.9.7/al-linux-arm64", using: :nounzip
-      sha256 "d0b50edd3d6e86cc5511dadbf4b92ffc6f4b9bec45c8286b431308fe57502cb4"
+      url "https://github.com/conn-castle/agent-layer/releases/download/v1.10.0/al-linux-arm64", using: :nounzip
+      sha256 "eafaa30328bdcc2de50d7b730539bd2425603ac81e32cdfb098a09bd794b9201"
     end
 
     on_intel do
-      url "https://github.com/conn-castle/agent-layer/releases/download/v1.9.7/al-linux-amd64", using: :nounzip
-      sha256 "16e0cc02a60dc4b2ab18c9184b52f21a11cda43f2fa6c9965f54626a70c366cf"
+      url "https://github.com/conn-castle/agent-layer/releases/download/v1.10.0/al-linux-amd64", using: :nounzip
+      sha256 "9789238338e73461c57f8599712255817e3852282becf526d7253b33bc6685a1"
     end
   end
 
