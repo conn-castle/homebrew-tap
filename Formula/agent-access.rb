@@ -2,8 +2,8 @@ class AgentAccess < Formula
   desc "Hosted cross-device authentication relay CLI for AI agents"
   homepage "https://agent-access.dev/"
   # Intel macOS loads this URL too, then stops at the arm64 requirement below.
-  url "https://github.com/conn-castle/agent-access/releases/download/v0.1.4/agent-access_0.1.4_darwin_arm64.tar.gz"
-  sha256 "b5261418568fd8ac4c98d699caa28dc1ad164b9697ab23a7f65837011963c65d"
+  url "https://github.com/conn-castle/agent-access/releases/download/v0.2.0/agent-access_0.2.0_darwin_arm64.tar.gz"
+  sha256 "2315a6113ab9e8d67ab50651e5f350208f34437d4d0b7b059c06dbc16d2da80b"
   license :cannot_represent # PolyForm Perimeter 1.0.1
 
   on_macos do
@@ -12,13 +12,13 @@ class AgentAccess < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/conn-castle/agent-access/releases/download/v0.1.4/agent-access_0.1.4_linux_arm64.tar.gz"
-      sha256 "12831918cf75332f5d9207f8f7d8be3ad951f055f8dc227d491a0f59fb081b44"
+      url "https://github.com/conn-castle/agent-access/releases/download/v0.2.0/agent-access_0.2.0_linux_arm64.tar.gz"
+      sha256 "0a082bf6b02ae34d6cdde09ea223f4cd8973fdab72240be1aacef2c05cba4a57"
     end
 
     on_intel do
-      url "https://github.com/conn-castle/agent-access/releases/download/v0.1.4/agent-access_0.1.4_linux_amd64.tar.gz"
-      sha256 "dd280c45fe4448691d3595dcc8de80cb9d17f4dae64b416419cc330629b755d2"
+      url "https://github.com/conn-castle/agent-access/releases/download/v0.2.0/agent-access_0.2.0_linux_amd64.tar.gz"
+      sha256 "d60c25389ab47f5a065eaaca28c5181ad766034a166a86e682c7b97c8a00ea6c"
     end
   end
 
@@ -27,6 +27,6 @@ class AgentAccess < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/agent-access version")
+    assert_equal version.to_s, shell_output("#{bin}/agent-access version").chomp
   end
 end
