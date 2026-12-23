@@ -6,25 +6,25 @@ class AgentOutbox < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/conn-castle/agent-outbox/releases/download/v0.8.5/agent-outbox_0.8.5_darwin_arm64.tar.gz"
-      sha256 "a45e42bd2df67ce1cf6c4de719ed917083afe6cfce610df75bbef02a9e361efc"
+      url "https://github.com/conn-castle/agent-outbox/releases/download/v0.8.6/agent-outbox_0.8.6_darwin_arm64.tar.gz"
+      sha256 "573486ea022276ec82002d0eea3a44e46dfaa79b5f24222c35c1425f9216d410"
     end
 
     on_intel do
-      url "https://github.com/conn-castle/agent-outbox/releases/download/v0.8.5/agent-outbox_0.8.5_darwin_amd64.tar.gz"
-      sha256 "20b9cf9020ce137837686f5815e08f592e766b7da0b936503d534e76160cdbe6"
+      url "https://github.com/conn-castle/agent-outbox/releases/download/v0.8.6/agent-outbox_0.8.6_darwin_amd64.tar.gz"
+      sha256 "9acaecec7637579bb80a7f5047629d89911482bb3ec4d94971ef6be8d9e16832"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/conn-castle/agent-outbox/releases/download/v0.8.5/agent-outbox_0.8.5_linux_arm64.tar.gz"
-      sha256 "589a37db5f7825241648a8765586f3799f3c67688bcbee7d44122c1a2d0056e5"
+      url "https://github.com/conn-castle/agent-outbox/releases/download/v0.8.6/agent-outbox_0.8.6_linux_arm64.tar.gz"
+      sha256 "2205737840374b4924a5dcb4af265d81a77853f817a29645d9bf93fab3140397"
     end
 
     on_intel do
-      url "https://github.com/conn-castle/agent-outbox/releases/download/v0.8.5/agent-outbox_0.8.5_linux_amd64.tar.gz"
-      sha256 "18f1abc4246bfe2d1963bde9c1256e7942703cc7daa0c069c2686f629a5abd5d"
+      url "https://github.com/conn-castle/agent-outbox/releases/download/v0.8.6/agent-outbox_0.8.6_linux_amd64.tar.gz"
+      sha256 "46827784c2f09ea781cbb2d85230111f221201ec30ea56d1f58830945becb499"
     end
   end
 
